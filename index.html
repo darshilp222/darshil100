@@ -1,0 +1,1120 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Darshil100 | Free Fire OB56 Live &amp; Road to Grandmaster</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <!-- Google Fonts: Orbitron for Gaming Headings & Inter for Body -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Orbitron:wght@600;700;800;900&display=swap" rel="stylesheet">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        gaming: ['Orbitron', 'sans-serif'],
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        crimson: {
+                            400: '#f87171',
+                            500: '#ef4444',
+                            600: '#dc2626',
+                            700: '#b91c1c',
+                            900: '#450a0a',
+                        },
+                        obsidian: {
+                            950: '#09090b',
+                            900: '#111115',
+                            800: '#18181f',
+                            700: '#272732',
+                        }
+                    },
+                    boxShadow: {
+                        'neon-red': '0 0 18px rgba(239, 68, 68, 0.45)',
+                        'neon-red-strong': '0 0 28px rgba(239, 68, 68, 0.8)',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            background-color: #09090b;
+            color: #f4f4f5;
+            overflow-x: hidden;
+        }
+        .bg-cyber-grid {
+            background-image:
+                linear-gradient(to right, rgba(239, 68, 68, 0.06) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(239, 68, 68, 0.06) 1px, transparent 1px);
+            background-size: 38px 38px;
+        }
+        .text-glow {
+            text-shadow: 0 0 18px rgba(239, 68, 68, 0.7);
+        }
+        @keyframes livePulse {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.4; transform: scale(1.25); }
+        }
+        .live-dot {
+            animation: livePulse 1.4s infinite ease-in-out;
+        }
+        /* Custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 7px;
+            height: 7px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #111115;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #dc2626;
+            border-radius: 9999px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #ef4444;
+        }
+    </style>
+</head>
+<body class="bg-obsidian-950 font-sans antialiased selection:bg-crimson-600 selection:text-white">
+
+    <!-- Toast Notification Container -->
+    <div id="toast-container" class="fixed top-24 right-4 z-[100] flex flex-col gap-2 pointer-events-none"></div>
+
+    <!-- ========================================================= -->
+    <!-- 1. STICKY NAVBAR (ONLY ONE SUBSCRIBE BUTTON ON ENTIRE SITE) -->
+    <!-- ========================================================= -->
+    <header class="sticky top-0 z-50 bg-obsidian-950/90 backdrop-blur-md border-b border-crimson-900/60">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20 gap-3">
+                <!-- Brand Logo -->
+                <a href="#home" class="flex items-center gap-3 group shrink-0">
+                    <div class="w-11 h-11 rounded-full bg-gradient-to-br from-crimson-500 via-crimson-700 to-black border-2 border-crimson-500 flex items-center justify-center shadow-neon-red group-hover:scale-105 transition-transform">
+                        <span class="font-gaming font-black text-xl text-white">D</span>
+                    </div>
+                    <span class="font-gaming font-extrabold text-xl sm:text-2xl tracking-wider text-white group-hover:text-crimson-500 transition-colors">
+                        DARSHIL<span class="text-crimson-500">100</span>
+                    </span>
+                </a>
+
+                <!-- Desktop Navigation Links -->
+                <nav class="hidden lg:flex items-center gap-7">
+                    <a href="#home" class="text-xs font-bold text-gray-300 hover:text-crimson-500 transition-colors uppercase tracking-widest">Home</a>
+                    <a href="#streams" class="text-xs font-bold text-gray-300 hover:text-crimson-500 transition-colors uppercase tracking-widest">Live Streams</a>
+                    <a href="#setup-ids" class="text-xs font-bold text-gray-300 hover:text-crimson-500 transition-colors uppercase tracking-widest">Gaming Setup &amp; IDs</a>
+                    <a href="#photos" class="text-xs font-bold text-gray-300 hover:text-crimson-500 transition-colors uppercase tracking-widest">Community Photos</a>
+                    <a href="#contact" class="text-xs font-bold text-gray-300 hover:text-crimson-500 transition-colors uppercase tracking-widest">Contact</a>
+                </nav>
+
+                <!-- SINGLE Subscribe Button + Mobile Menu Toggle -->
+                <div class="flex items-center gap-3">
+                    <a href="https://www.youtube.com/channel/UCfvey4Y7cjdhgr75uVb4NuQ?sub_confirmation=1"
+                       target="_blank"
+                       rel="noopener noreferrer"
+                       class="inline-flex items-center gap-2 bg-crimson-600 hover:bg-crimson-500 text-white font-bold text-xs sm:text-sm px-4 sm:px-5 py-2.5 rounded-xl shadow-neon-red hover:shadow-neon-red-strong transition-all duration-300 transform hover:-translate-y-0.5 uppercase tracking-wider">
+                        <i class="fa-brands fa-youtube text-base sm:text-lg"></i>
+                        <span>Subscribe</span>
+                    </a>
+
+                    <button id="mobile-menu-btn" aria-label="Toggle Menu" class="lg:hidden text-gray-300 hover:text-white p-2.5 rounded-xl border border-obsidian-700 bg-obsidian-900">
+                        <i class="fa-solid fa-bars text-lg"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Navigation Drawer (No duplicate Subscribe button) -->
+        <div id="mobile-menu" class="hidden lg:hidden bg-obsidian-900 border-b border-crimson-900/60 px-4 pt-2 pb-5 space-y-2">
+            <a href="#home" class="block px-3 py-2.5 rounded-xl text-sm font-semibold text-gray-200 hover:bg-crimson-900/40 hover:text-crimson-400">Home</a>
+            <a href="#streams" class="block px-3 py-2.5 rounded-xl text-sm font-semibold text-gray-200 hover:bg-crimson-900/40 hover:text-crimson-400">Live Streams</a>
+            <a href="#setup-ids" class="block px-3 py-2.5 rounded-xl text-sm font-semibold text-gray-200 hover:bg-crimson-900/40 hover:text-crimson-400">Gaming Setup &amp; IDs</a>
+            <a href="#photos" class="block px-3 py-2.5 rounded-xl text-sm font-semibold text-gray-200 hover:bg-crimson-900/40 hover:text-crimson-400">Community Photos</a>
+            <a href="#contact" class="block px-3 py-2.5 rounded-xl text-sm font-semibold text-gray-200 hover:bg-crimson-900/40 hover:text-crimson-400">Contact</a>
+        </div>
+    </header>
+
+    <!-- ========================================================= -->
+    <!-- 2. HERO SECTION -->
+    <!-- ========================================================= -->
+    <section id="home" class="relative bg-cyber-grid overflow-hidden py-16 sm:py-24 px-4 sm:px-6 lg:px-8">
+        <!-- Decorative Radial Glows -->
+        <div class="absolute top-20 left-1/2 -translate-x-1/2 w-[520px] h-[520px] bg-crimson-600/20 rounded-full blur-[130px] pointer-events-none"></div>
+        <div class="absolute bottom-0 right-0 w-[340px] h-[340px] bg-crimson-900/30 rounded-full blur-[110px] pointer-events-none"></div>
+
+        <div class="relative z-10 max-w-6xl mx-auto text-center">
+            <!-- Live Status Pill -->
+            <div class="inline-flex items-center gap-2.5 bg-obsidian-900/90 border border-crimson-500/60 px-5 py-2 rounded-full mb-7 shadow-neon-red">
+                <span class="w-2.5 h-2.5 rounded-full bg-crimson-500 live-dot"></span>
+                <span class="text-xs sm:text-sm font-bold tracking-widest uppercase text-crimson-400">🔴 LIVE STREAMS | ROAD TO GRANDMASTER</span>
+            </div>
+
+            <!-- Bold Esports Headline -->
+            <h1 class="font-gaming font-black text-5xl sm:text-7xl md:text-8xl tracking-tight text-white mb-5 text-glow uppercase">
+                DARSHIL<span class="text-crimson-500">100</span>
+            </h1>
+
+            <!-- Subheadline -->
+            <p class="text-base sm:text-xl md:text-2xl text-gray-300 max-w-3xl mx-auto font-medium mb-10 leading-relaxed">
+                Free Fire OB56 Update Gameplay <span class="text-crimson-500 font-bold mx-1">•</span>
+                Headshots &amp; Intense Fights <span class="text-crimson-500 font-bold mx-1">•</span>
+                Rank Push
+            </p>
+
+            <!-- Hero Action Buttons (NO Subscribe button here) -->
+            <div class="flex flex-col sm:flex-row items-center justify-center gap-4 mb-16">
+                <a href="https://discord.gg/w83J3GrWw"
+                   target="_blank"
+                   rel="noopener noreferrer"
+                   class="w-full sm:w-auto inline-flex items-center justify-center gap-3 bg-indigo-600 hover:bg-indigo-500 text-white font-bold px-7 py-4 rounded-xl shadow-lg hover:shadow-indigo-500/40 transition-all duration-300 transform hover:-translate-y-1 text-sm sm:text-base uppercase tracking-wider">
+                    <i class="fa-brands fa-discord text-xl"></i>
+                    Join Discord Squad
+                </a>
+
+                <a href="https://www.instagram.com/darshil100_?lqvp=MTE3MmZzbHZ4NGY2eA=="
+                   target="_blank"
+                   rel="noopener noreferrer"
+                   class="w-full sm:w-auto inline-flex items-center justify-center gap-3 bg-gradient-to-r from-pink-600 to-crimson-600 hover:from-pink-500 hover:to-crimson-500 text-white font-bold px-7 py-4 rounded-xl shadow-neon-red transition-all duration-300 transform hover:-translate-y-1 text-sm sm:text-base uppercase tracking-wider">
+                    <i class="fa-brands fa-instagram text-xl"></i>
+                    Follow on Instagram
+                </a>
+
+                <button id="hero-open-chat-btn"
+                        class="w-full sm:w-auto inline-flex items-center justify-center gap-3 bg-obsidian-900 hover:bg-obsidian-800 border border-crimson-500/70 hover:border-crimson-400 text-white font-bold px-7 py-4 rounded-xl shadow-neon-red transition-all duration-300 transform hover:-translate-y-1 text-sm sm:text-base uppercase tracking-wider">
+                    <i class="fa-solid fa-comments text-crimson-500 text-lg"></i>
+                    Open Live Chat
+                </button>
+            </div>
+
+            <!-- Today's Live Stream Highlights Card -->
+            <div class="bg-obsidian-900/85 backdrop-blur-md border border-crimson-900/70 rounded-2xl p-6 sm:p-8 shadow-2xl text-left">
+                <div class="flex items-center justify-between flex-wrap gap-3 mb-6 pb-4 border-b border-obsidian-700">
+                    <div class="flex items-center gap-3">
+                        <span class="w-10 h-10 rounded-xl bg-crimson-600/20 border border-crimson-500/50 flex items-center justify-center text-crimson-500 text-lg">
+                            <i class="fa-solid fa-gamepad"></i>
+                        </span>
+                        <div>
+                            <h2 class="font-gaming font-bold text-lg sm:text-xl text-white uppercase tracking-wide">Today's Live Stream Highlights</h2>
+                            <p class="text-xs text-gray-400">Non-stop Free Fire OB56 action with the Darshil100 squad</p>
+                        </div>
+                    </div>
+                    <span class="text-xs font-bold uppercase tracking-widest px-3 py-1.5 rounded-full bg-crimson-600/20 text-crimson-400 border border-crimson-600/40">
+                        OB56 Live Special
+                    </span>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+                    <div class="flex items-center gap-3 bg-obsidian-950/90 border border-obsidian-800 hover:border-crimson-500/60 p-4 rounded-xl transition-colors">
+                        <span class="text-2xl">🎮</span>
+                        <span class="font-semibold text-sm sm:text-base text-gray-200">Free Fire OB56 Update Gameplay</span>
+                    </div>
+                    <div class="flex items-center gap-3 bg-obsidian-950/90 border border-obsidian-800 hover:border-crimson-500/60 p-4 rounded-xl transition-colors">
+                        <span class="text-2xl">⚔️</span>
+                        <span class="font-semibold text-sm sm:text-base text-gray-200">New Update Experience</span>
+                    </div>
+                    <div class="flex items-center gap-3 bg-obsidian-950/90 border border-obsidian-800 hover:border-crimson-500/60 p-4 rounded-xl transition-colors">
+                        <span class="text-2xl">🎯</span>
+                        <span class="font-semibold text-sm sm:text-base text-gray-200">Headshots &amp; Intense Fights</span>
+                    </div>
+                    <div class="flex items-center gap-3 bg-obsidian-950/90 border border-obsidian-800 hover:border-crimson-500/60 p-4 rounded-xl transition-colors">
+                        <span class="text-2xl">👑</span>
+                        <span class="font-semibold text-sm sm:text-base text-gray-200">Ranked Matches &amp; Rank Push</span>
+                    </div>
+                    <div class="flex items-center gap-3 bg-obsidian-950/90 border border-obsidian-800 hover:border-crimson-500/60 p-4 rounded-xl transition-colors">
+                        <span class="text-2xl">💬</span>
+                        <span class="font-semibold text-sm sm:text-base text-gray-200">Live Chat &amp; Viewer Interaction</span>
+                    </div>
+                    <div class="flex items-center gap-3 bg-obsidian-950/90 border border-obsidian-800 hover:border-crimson-500/60 p-4 rounded-xl transition-colors">
+                        <span class="text-2xl">🏆</span>
+                        <span class="font-semibold text-sm sm:text-base text-gray-200">Road to Grandmaster</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- 3. GAMER PROFILE, DEVICE & COPYABLE IDs SECTION -->
+    <!-- ========================================================= -->
+    <section id="setup-ids" class="py-20 bg-obsidian-900 border-t border-obsidian-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-12">
+                <p class="text-crimson-500 font-gaming font-bold text-xs sm:text-sm uppercase tracking-widest mb-2">
+                    <i class="fa-solid fa-crosshairs mr-2"></i> Play With Darshil100
+                </p>
+                <h2 class="font-gaming font-extrabold text-3xl sm:text-4xl text-white uppercase">
+                    Gaming Setup &amp; <span class="text-crimson-500">In-Game IDs</span>
+                </h2>
+            </div>
+
+            <!-- 3 Neon-Bordered Info Cards -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-10">
+                <!-- Device Card -->
+                <div class="bg-obsidian-950 border border-crimson-600/50 rounded-2xl p-6 shadow-neon-red/30 hover:border-crimson-500 transition-all flex flex-col justify-between">
+                    <div class="flex items-center gap-4 mb-4">
+                        <div class="w-12 h-12 rounded-xl bg-crimson-600/20 border border-crimson-500/50 flex items-center justify-center text-2xl">
+                            📱
+                        </div>
+                        <div>
+                            <p class="text-xs font-bold uppercase tracking-widest text-gray-400">Gaming Device</p>
+                            <h3 class="font-gaming font-bold text-xl text-white">iPhone 17 Pro</h3>
+                        </div>
+                    </div>
+                    <p class="text-xs text-gray-400 pt-3 border-t border-obsidian-800">
+                        Ultra-smooth high FPS Free Fire OB56 gameplay &amp; crisp live streaming.
+                    </p>
+                </div>
+
+                <!-- Free Fire UID Card -->
+                <div class="bg-obsidian-950 border border-crimson-600/50 rounded-2xl p-6 shadow-neon-red/30 hover:border-crimson-500 transition-all flex flex-col justify-between">
+                    <div class="flex items-center gap-4 mb-4">
+                        <div class="w-12 h-12 rounded-xl bg-crimson-600/20 border border-crimson-500/50 flex items-center justify-center text-2xl">
+                            🆔
+                        </div>
+                        <div>
+                            <p class="text-xs font-bold uppercase tracking-widest text-gray-400">Free Fire UID</p>
+                            <h3 class="font-gaming font-bold text-xl text-white tracking-wider">328707768</h3>
+                        </div>
+                    </div>
+                    <button onclick="copyToClipboard('328707768', 'Free Fire UID copied!')"
+                            class="w-full inline-flex items-center justify-center gap-2 bg-crimson-600 hover:bg-crimson-500 text-white font-bold text-xs uppercase tracking-wider py-3 px-4 rounded-xl transition-all shadow-neon-red">
+                        <i class="fa-regular fa-copy"></i> Copy UID
+                    </button>
+                </div>
+
+                <!-- Guild ID Card -->
+                <div class="bg-obsidian-950 border border-crimson-600/50 rounded-2xl p-6 shadow-neon-red/30 hover:border-crimson-500 transition-all flex flex-col justify-between">
+                    <div class="flex items-center gap-4 mb-4">
+                        <div class="w-12 h-12 rounded-xl bg-crimson-600/20 border border-crimson-500/50 flex items-center justify-center text-2xl">
+                            🛡️
+                        </div>
+                        <div>
+                            <p class="text-xs font-bold uppercase tracking-widest text-gray-400">Guild ID</p>
+                            <h3 class="font-gaming font-bold text-xl text-white tracking-wider">1003860824</h3>
+                        </div>
+                    </div>
+                    <button onclick="copyToClipboard('1003860824', 'Guild ID copied!')"
+                            class="w-full inline-flex items-center justify-center gap-2 bg-obsidian-800 hover:bg-crimson-600 border border-crimson-500/60 text-white font-bold text-xs uppercase tracking-wider py-3 px-4 rounded-xl transition-all">
+                        <i class="fa-regular fa-copy"></i> Copy Guild ID
+                    </button>
+                </div>
+            </div>
+
+            <!-- Support a Small Gaming Creator Spotlight Banner -->
+            <div class="relative overflow-hidden rounded-2xl bg-gradient-to-r from-crimson-900/60 via-obsidian-950 to-crimson-900/50 border border-crimson-500/60 p-7 sm:p-10 text-center shadow-neon-red">
+                <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-crimson-600/25 border border-crimson-500/60 text-crimson-400 font-gaming font-bold text-xs sm:text-sm uppercase tracking-widest mb-4">
+                    ❤️ SUPPORT A SMALL GAMING CREATOR!
+                </div>
+                <p class="text-lg sm:text-2xl font-bold text-white max-w-3xl mx-auto leading-relaxed">
+                    "I am growing my channel from zero. Every subscriber, like and share means a lot!"
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- 4. RECENT LIVE STREAMS SECTION -->
+    <!-- ========================================================= -->
+    <section id="streams" class="py-20 bg-obsidian-950 border-t border-obsidian-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <!-- Section Header + Filter Tabs -->
+            <div class="flex flex-col md:flex-row md:items-end justify-between mb-10 gap-6">
+                <div>
+                    <p class="text-crimson-500 font-gaming font-bold text-xs sm:text-sm uppercase tracking-widest mb-2">
+                        <i class="fa-solid fa-tower-broadcast mr-2"></i> On Air &amp; Replays
+                    </p>
+                    <h2 class="font-gaming font-extrabold text-3xl sm:text-4xl text-white uppercase">
+                        Recent <span class="text-crimson-500">Live Streams</span>
+                    </h2>
+                </div>
+
+                <!-- Interactive Filter Tabs -->
+                <div class="flex flex-wrap gap-2" id="stream-filters">
+                    <button data-filter="all" class="filter-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold uppercase tracking-wider transition-all bg-crimson-600 text-white shadow-neon-red">
+                        All
+                    </button>
+                    <button data-filter="rank-push" class="filter-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold uppercase tracking-wider transition-all bg-obsidian-900 text-gray-300 hover:text-white border border-obsidian-700">
+                        Rank Push
+                    </button>
+                    <button data-filter="chill" class="filter-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold uppercase tracking-wider transition-all bg-obsidian-900 text-gray-300 hover:text-white border border-obsidian-700">
+                        Chill Gameplay
+                    </button>
+                    <button data-filter="collabs" class="filter-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold uppercase tracking-wider transition-all bg-obsidian-900 text-gray-300 hover:text-white border border-obsidian-700">
+                        Collabs
+                    </button>
+                </div>
+            </div>
+
+            <!-- Stream Cards Grid -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-2 gap-8" id="streams-grid">
+                <!-- Card 1 -->
+                <article class="stream-card group bg-obsidian-900 rounded-2xl overflow-hidden border border-obsidian-800 hover:border-crimson-500/80 transition-all duration-300 hover:shadow-neon-red flex flex-col" data-category="chill">
+                    <div class="relative aspect-video bg-obsidian-800 overflow-hidden">
+                        <img src="https://placehold.co/640x360/111115/ef4444?text=FREE+FIRE+LIVE+CHILL+GAMEPLAY" alt="Free Fire Live Chill Gameplay" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                        <div class="absolute top-3 left-3 bg-crimson-600 text-white text-[11px] font-bold px-2.5 py-1 rounded-lg uppercase tracking-wider flex items-center gap-1.5">
+                            <span class="w-2 h-2 bg-white rounded-full live-dot"></span> Chill Gameplay
+                        </div>
+                        <div class="absolute bottom-3 right-3 bg-black/85 text-white text-xs font-bold px-2.5 py-1 rounded-lg">
+                            58:40
+                        </div>
+                    </div>
+                    <div class="p-5 flex-1 flex flex-col justify-between">
+                        <h3 class="font-bold text-white text-base sm:text-lg leading-snug mb-3 group-hover:text-crimson-400 transition-colors">
+                            FREE FIRE LIVE CHILL GAMEPLAY &amp; ...
+                        </h3>
+                        <div class="flex items-center justify-between text-xs text-gray-400 pt-3 border-t border-obsidian-800">
+                            <span><i class="fa-regular fa-calendar mr-1.5 text-crimson-500"></i>29 Dec 2026</span>
+                            <span class="px-2.5 py-1 rounded-lg bg-obsidian-950 text-gray-300 font-semibold">Chill Gameplay</span>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Card 2 -->
+                <article class="stream-card group bg-obsidian-900 rounded-2xl overflow-hidden border border-obsidian-800 hover:border-crimson-500/80 transition-all duration-300 hover:shadow-neon-red flex flex-col" data-category="rank-push">
+                    <div class="relative aspect-video bg-obsidian-800 overflow-hidden">
+                        <img src="https://placehold.co/640x360/2a070b/ffffff?text=NO+MERCY+TODAY+%7C+OB56+UPDATE+LIVE" alt="No Mercy Today OB56 Update Live" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                        <div class="absolute top-3 left-3 bg-crimson-600 text-white text-[11px] font-bold px-2.5 py-1 rounded-lg uppercase tracking-wider">
+                            Rank Push
+                        </div>
+                        <div class="absolute bottom-3 right-3 bg-black/85 text-white text-xs font-bold px-2.5 py-1 rounded-lg">
+                            2:29:40
+                        </div>
+                    </div>
+                    <div class="p-5 flex-1 flex flex-col justify-between">
+                        <h3 class="font-bold text-white text-base sm:text-lg leading-snug mb-3 group-hover:text-crimson-400 transition-colors">
+                            NO MERCY TODAY | INSANE H... | OB56 UPDATE LIVE
+                        </h3>
+                        <div class="flex items-center justify-between text-xs text-gray-400 pt-3 border-t border-obsidian-800">
+                            <span><i class="fa-regular fa-calendar mr-1.5 text-crimson-500"></i>28 Dec 2026</span>
+                            <span class="text-gray-300 font-semibold"><i class="fa-solid fa-eye mr-1.5 text-crimson-500"></i>334 Views</span>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Card 3 -->
+                <article class="stream-card group bg-obsidian-900 rounded-2xl overflow-hidden border border-obsidian-800 hover:border-crimson-500/80 transition-all duration-300 hover:shadow-neon-red flex flex-col" data-category="rank-push">
+                    <div class="relative aspect-video bg-obsidian-800 overflow-hidden">
+                        <img src="https://placehold.co/640x360/0f0f15/ef4444?text=GRANDMASTER+RANK+PUSH" alt="Grandmaster Rank Push" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                        <div class="absolute top-3 left-3 bg-crimson-600 text-white text-[11px] font-bold px-2.5 py-1 rounded-lg uppercase tracking-wider">
+                            Rank Push
+                        </div>
+                        <div class="absolute bottom-3 right-3 bg-black/85 text-white text-xs font-bold px-2.5 py-1 rounded-lg">
+                            2:13:59
+                        </div>
+                    </div>
+                    <div class="p-5 flex-1 flex flex-col justify-between">
+                        <h3 class="font-bold text-white text-base sm:text-lg leading-snug mb-3 group-hover:text-crimson-400 transition-colors">
+                            NO MERCY TODAY | GRANDMASTER RANK PUSH
+                        </h3>
+                        <div class="flex items-center justify-between text-xs text-gray-400 pt-3 border-t border-obsidian-800">
+                            <span><i class="fa-regular fa-calendar mr-1.5 text-crimson-500"></i>26 Dec 2026</span>
+                            <span class="text-gray-300 font-semibold"><i class="fa-solid fa-eye mr-1.5 text-crimson-500"></i>262 Views</span>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Card 4 -->
+                <article class="stream-card group bg-obsidian-900 rounded-2xl overflow-hidden border border-obsidian-800 hover:border-crimson-500/80 transition-all duration-300 hover:shadow-neon-red flex flex-col" data-category="collabs">
+                    <div class="relative aspect-video bg-obsidian-800 overflow-hidden">
+                        <img src="https://placehold.co/640x360/1a1a24/facc15?text=FREE+FIRE+LIVE+%7C+SHERUBHAU" alt="Free Fire Live Sherubhau" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                        <div class="absolute top-3 left-3 bg-yellow-500 text-black text-[11px] font-bold px-2.5 py-1 rounded-lg uppercase tracking-wider">
+                            Collabs
+                        </div>
+                    </div>
+                    <div class="p-5 flex-1 flex flex-col justify-between">
+                        <h3 class="font-bold text-white text-base sm:text-lg leading-snug mb-3 group-hover:text-crimson-400 transition-colors">
+                            FREE FIRE LIVE | SHERUBHAU BU...
+                        </h3>
+                        <div class="flex items-center justify-between text-xs text-gray-400 pt-3 border-t border-obsidian-800">
+                            <span><i class="fa-regular fa-calendar mr-1.5 text-crimson-500"></i>24 Dec 2026</span>
+                            <span class="text-gray-300 font-semibold"><i class="fa-solid fa-eye mr-1.5 text-crimson-500"></i>271 Views</span>
+                        </div>
+                    </div>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- 5. COMMUNITY PHOTOS SECTION (FIREBASE FIRESTORE REAL-TIME) -->
+    <!-- ========================================================= -->
+    <section id="photos" class="py-20 bg-obsidian-900 border-t border-obsidian-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between mb-10 gap-6">
+                <div>
+                    <p class="text-crimson-500 font-gaming font-bold text-xs sm:text-sm uppercase tracking-widest mb-2">
+                        <i class="fa-solid fa-camera-retro mr-2"></i> Booyah Gallery &amp; Squad Moments
+                    </p>
+                    <h2 class="font-gaming font-extrabold text-3xl sm:text-4xl text-white uppercase">
+                        Community <span class="text-crimson-500">Photos</span>
+                    </h2>
+                </div>
+
+                <button id="open-photo-modal-btn"
+                        class="inline-flex items-center justify-center gap-2 bg-crimson-600 hover:bg-crimson-500 text-white font-bold text-sm px-6 py-3.5 rounded-xl shadow-neon-red hover:shadow-neon-red-strong transition-all uppercase tracking-wider">
+                    <i class="fa-solid fa-cloud-arrow-up"></i>
+                    Post a Photo
+                </button>
+            </div>
+
+            <!-- Loading State -->
+            <div id="photos-loading" class="text-center py-12">
+                <i class="fa-solid fa-circle-notch fa-spin text-3xl text-crimson-500 mb-3"></i>
+                <p class="text-gray-400 text-sm">Loading community photos...</p>
+            </div>
+
+            <!-- Empty State -->
+            <div id="photos-empty" class="hidden text-center py-14 bg-obsidian-950/70 border border-dashed border-obsidian-700 rounded-2xl">
+                <i class="fa-regular fa-images text-4xl text-crimson-500 mb-3"></i>
+                <h3 class="font-gaming font-bold text-lg text-white mb-1">No Photos Posted Yet</h3>
+                <p class="text-gray-400 text-sm mb-5">Be the first to share your Free Fire Booyah screenshot or gaming moment!</p>
+                <button onclick="document.getElementById('open-photo-modal-btn').click()"
+                        class="inline-flex items-center gap-2 bg-crimson-600 hover:bg-crimson-500 text-white font-bold text-xs uppercase tracking-wider px-5 py-2.5 rounded-xl">
+                    <i class="fa-solid fa-plus"></i> Share First Photo
+                </button>
+            </div>
+
+            <!-- Photos Grid -->
+            <div id="photos-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+        </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- 6. CONTACT & SOCIALS FOOTER -->
+    <!-- ========================================================= -->
+    <footer id="contact" class="bg-obsidian-950 border-t border-crimson-900/60 pt-16 pb-10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 pb-12 border-b border-obsidian-800 items-center">
+                <!-- Business & Collab Contact Card -->
+                <div class="bg-obsidian-900 border border-crimson-900/60 rounded-2xl p-6 sm:p-8">
+                    <p class="text-crimson-500 font-gaming font-bold text-xs uppercase tracking-widest mb-2">
+                        <i class="fa-solid fa-envelope mr-2"></i> Business &amp; Collab Enquiries
+                    </p>
+                    <h3 class="font-gaming font-extrabold text-2xl text-white uppercase mb-3">
+                        Get In <span class="text-crimson-500">Touch</span>
+                    </h3>
+                    <p class="text-gray-400 text-sm mb-5">
+                        For sponsorships, tournament invites, or creator collaborations with Darshil100, reach out via email:
+                    </p>
+                    <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
+                        <a href="mailto:shivabarwal777@gmail.com"
+                           class="flex-1 inline-flex items-center justify-center gap-2 bg-obsidian-950 hover:bg-obsidian-800 border border-obsidian-700 hover:border-crimson-500 text-white font-semibold text-sm px-4 py-3 rounded-xl transition-colors break-all">
+                            <i class="fa-solid fa-paper-plane text-crimson-500"></i>
+                            shivabarwal777@gmail.com
+                        </a>
+                        <button onclick="copyToClipboard('shivabarwal777@gmail.com', 'Contact email copied!')"
+                                class="inline-flex items-center justify-center gap-2 bg-crimson-600 hover:bg-crimson-500 text-white font-bold text-xs uppercase tracking-wider px-5 py-3.5 rounded-xl shadow-neon-red transition-all shrink-0">
+                            <i class="fa-regular fa-copy"></i> Copy Email
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Socials Block (NO second Subscribe button) -->
+                <div class="flex flex-col items-start lg:items-end justify-center gap-4">
+                    <div class="lg:text-right">
+                        <h3 class="font-gaming font-black text-2xl text-white uppercase mb-2">
+                            Connect With <span class="text-crimson-500">Darshil100</span>
+                        </h3>
+                        <p class="text-gray-400 text-sm">Join the squad on Discord &amp; follow daily highlights on Instagram.</p>
+                    </div>
+                    <div class="flex flex-wrap gap-4">
+                        <a href="https://discord.gg/w83J3GrWw"
+                           target="_blank"
+                           rel="noopener noreferrer"
+                           class="inline-flex items-center gap-2.5 bg-obsidian-900 hover:bg-indigo-600 border border-obsidian-700 hover:border-indigo-500 text-white px-5 py-3 rounded-xl transition-all duration-300 text-sm font-bold">
+                            <i class="fa-brands fa-discord text-lg text-indigo-400"></i>
+                            <span>Discord Server</span>
+                        </a>
+                        <a href="https://www.instagram.com/darshil100_?lqvp=MTE3MmZzbHZ4NGY2eA=="
+                           target="_blank"
+                           rel="noopener noreferrer"
+                           class="inline-flex items-center gap-2.5 bg-obsidian-900 hover:bg-pink-600 border border-obsidian-700 hover:border-pink-500 text-white px-5 py-3 rounded-xl transition-all duration-300 text-sm font-bold">
+                            <i class="fa-brands fa-instagram text-lg text-pink-500"></i>
+                            <span>@darshil100_</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="pt-8 text-center text-sm text-gray-500">
+                <p>&copy; 2026 Darshil100 Gaming. Built for the Free Fire Community.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ========================================================= -->
+    <!-- MODAL: POST A NEW COMMUNITY PHOTO -->
+    <!-- ========================================================= -->
+    <div id="photo-modal" class="hidden fixed inset-0 z-[70] bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-obsidian-900 border border-crimson-600/70 rounded-2xl max-w-md w-full p-6 shadow-neon-red relative">
+            <button id="close-photo-modal-btn" aria-label="Close modal" class="absolute top-4 right-4 text-gray-400 hover:text-white p-1.5">
+                <i class="fa-solid fa-xmark text-xl"></i>
+            </button>
+
+            <h3 class="font-gaming font-bold text-xl text-white uppercase mb-1">
+                Post a <span class="text-crimson-500">Photo</span>
+            </h3>
+            <p class="text-xs text-gray-400 mb-5">Share your Free Fire screenshots or squad moments with everyone.</p>
+
+            <form id="photo-upload-form" class="space-y-4">
+                <div>
+                    <label class="block text-xs font-bold uppercase tracking-wider text-gray-300 mb-1.5">Gamer Name (IGN)</label>
+                    <input type="text" id="photo-gamer-name" required maxlength="30" placeholder="e.g. Darshil100"
+                           class="w-full bg-obsidian-950 border border-obsidian-700 focus:border-crimson-500 rounded-xl px-4 py-2.5 text-sm text-white outline-none">
+                </div>
+
+                <div>
+                    <label class="block text-xs font-bold uppercase tracking-wider text-gray-300 mb-1.5">Caption</label>
+                    <input type="text" id="photo-caption" required maxlength="120" placeholder="e.g. Insane Booyah in Grandmaster lobby!"
+                           class="w-full bg-obsidian-950 border border-obsidian-700 focus:border-crimson-500 rounded-xl px-4 py-2.5 text-sm text-white outline-none">
+                </div>
+
+                <div>
+                    <label class="block text-xs font-bold uppercase tracking-wider text-gray-300 mb-1.5">Upload Image File</label>
+                    <input type="file" id="photo-file-input" accept="image/*"
+                           class="w-full text-xs text-gray-300 file:mr-3 file:py-2 file:px-4 file:rounded-lg file:border-0 file:text-xs file:font-bold file:bg-crimson-600 file:text-white hover:file:bg-crimson-500 bg-obsidian-950 border border-obsidian-700 rounded-xl p-1.5">
+                </div>
+
+                <div class="text-center text-xs font-bold text-gray-500 uppercase">— OR —</div>
+
+                <div>
+                    <label class="block text-xs font-bold uppercase tracking-wider text-gray-300 mb-1.5">Paste Image URL</label>
+                    <input type="url" id="photo-url-input" placeholder="https://example.com/booyah.jpg"
+                           class="w-full bg-obsidian-950 border border-obsidian-700 focus:border-crimson-500 rounded-xl px-4 py-2.5 text-sm text-white outline-none">
+                </div>
+
+                <button type="submit" id="photo-submit-btn"
+                        class="w-full bg-crimson-600 hover:bg-crimson-500 text-white font-bold text-sm uppercase tracking-wider py-3 rounded-xl shadow-neon-red transition-all">
+                    <i class="fa-solid fa-upload mr-2"></i> Publish Photo
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- ========================================================= -->
+    <!-- MODAL: CONFIRM DELETE PHOTO (Custom Modal, No confirm()) -->
+    <!-- ========================================================= -->
+    <div id="delete-modal" class="hidden fixed inset-0 z-[80] bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-obsidian-900 border border-crimson-600/80 rounded-2xl max-w-sm w-full p-6 text-center shadow-neon-red">
+            <div class="w-12 h-12 rounded-full bg-crimson-600/20 border border-crimson-500/50 text-crimson-500 flex items-center justify-center mx-auto mb-4 text-xl">
+                <i class="fa-solid fa-trash-can"></i>
+            </div>
+            <h3 class="font-gaming font-bold text-lg text-white uppercase mb-2">Delete Photo?</h3>
+            <p class="text-sm text-gray-400 mb-6">Are you sure you want to remove this photo from the community gallery?</p>
+            <div class="flex items-center justify-center gap-3">
+                <button id="cancel-delete-btn" class="flex-1 bg-obsidian-800 hover:bg-obsidian-700 text-gray-200 font-bold text-xs uppercase tracking-wider py-3 rounded-xl">
+                    Cancel
+                </button>
+                <button id="confirm-delete-btn" class="flex-1 bg-crimson-600 hover:bg-crimson-500 text-white font-bold text-xs uppercase tracking-wider py-3 rounded-xl shadow-neon-red">
+                    Delete
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ========================================================= -->
+    <!-- 7. FLOATING REAL-TIME LIVE CHAT DIALOG BOX -->
+    <!-- ========================================================= -->
+    <!-- Floating Toggle Button -->
+    <button id="chat-toggle-btn"
+            class="fixed bottom-5 right-5 z-[60] inline-flex items-center gap-2.5 bg-crimson-600 hover:bg-crimson-500 text-white font-bold text-sm px-5 py-3.5 rounded-full shadow-neon-red-strong transition-all duration-300 transform hover:scale-105">
+        <span class="w-2.5 h-2.5 rounded-full bg-white live-dot"></span>
+        <i class="fa-solid fa-comments text-lg"></i>
+        <span>Live Chat</span>
+    </button>
+
+    <!-- Chat Dialog Overlay -->
+    <div id="chat-dialog"
+         class="hidden fixed bottom-20 right-4 sm:right-5 z-[65] w-[calc(100vw-2rem)] sm:w-96 h-[500px] max-h-[75vh] bg-obsidian-950 border border-crimson-600/80 rounded-2xl shadow-neon-red-strong flex flex-col overflow-hidden">
+        <!-- Chat Header -->
+        <div class="bg-gradient-to-r from-crimson-900/90 to-obsidian-900 px-4 py-3.5 border-b border-crimson-800/70 flex items-center justify-between">
+            <div class="flex items-center gap-2.5">
+                <span class="w-2.5 h-2.5 rounded-full bg-green-400 live-dot"></span>
+                <div>
+                    <h3 class="font-gaming font-bold text-sm text-white uppercase tracking-wider">Darshil100 Live Chat</h3>
+                    <p class="text-[11px] text-gray-300" id="chat-ign-display">Chatting as: Guest</p>
+                </div>
+            </div>
+            <div class="flex items-center gap-2">
+                <button id="change-ign-btn" title="Change Gamer Name" class="text-xs bg-obsidian-950/80 hover:bg-obsidian-800 border border-crimson-500/50 text-crimson-400 px-2.5 py-1 rounded-lg font-bold">
+                    IGN
+                </button>
+                <button id="close-chat-btn" aria-label="Close Live Chat" class="text-gray-300 hover:text-white p-1">
+                    <i class="fa-solid fa-xmark text-lg"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Set / Change IGN Bar -->
+        <div id="ign-editor-bar" class="hidden bg-obsidian-900 px-4 py-3 border-b border-obsidian-800 flex items-center gap-2">
+            <input type="text" id="ign-input" maxlength="24" placeholder="Enter your Gamer Name (IGN)..."
+                   class="flex-1 bg-obsidian-950 border border-obsidian-700 focus:border-crimson-500 rounded-lg px-3 py-1.5 text-xs text-white outline-none">
+            <button id="save-ign-btn" class="bg-crimson-600 hover:bg-crimson-500 text-white text-xs font-bold px-3 py-1.5 rounded-lg uppercase">
+                Save
+            </button>
+        </div>
+
+        <!-- Chat Messages List -->
+        <div id="chat-messages" class="flex-1 overflow-y-auto p-4 space-y-3 bg-obsidian-950/95">
+            <div class="text-center text-xs text-gray-500 py-8">
+                <i class="fa-solid fa-circle-notch fa-spin text-crimson-500 mr-1"></i> Connecting to Live Chat...
+            </div>
+        </div>
+
+        <!-- Chat Input Form -->
+        <form id="chat-form" class="p-3 bg-obsidian-900 border-t border-obsidian-800 flex items-center gap-2">
+            <input type="text" id="chat-input" maxlength="200" placeholder="Type a message to the squad..." autocomplete="off"
+                   class="flex-1 bg-obsidian-950 border border-obsidian-700 focus:border-crimson-500 rounded-xl px-3.5 py-2.5 text-sm text-white outline-none">
+            <button type="submit" aria-label="Send Message"
+                    class="bg-crimson-600 hover:bg-crimson-500 text-white px-4 py-2.5 rounded-xl font-bold shadow-neon-red transition-all">
+                <i class="fa-solid fa-paper-plane"></i>
+            </button>
+        </form>
+    </div>
+
+    <!-- ========================================================= -->
+    <!-- UI UTILITIES & FIREBASE REAL-TIME LOGIC -->
+    <!-- ========================================================= -->
+    <script>
+        // Toast Notification Helper
+        function showToast(message, type = 'success') {
+            const container = document.getElementById('toast-container');
+            const toast = document.createElement('div');
+            const bgClass = type === 'error'
+                ? 'bg-red-950/95 border-red-500 text-red-200'
+                : 'bg-obsidian-900/95 border-crimson-500 text-white';
+
+            toast.className = `pointer-events-auto flex items-center gap-2.5 px-4 py-3 rounded-xl border shadow-neon-red text-sm font-semibold transition-all duration-300 ${bgClass}`;
+            toast.innerHTML = `<i class="fa-solid ${type === 'error' ? 'fa-circle-exclamation text-red-400' : 'fa-circle-check text-crimson-500'}"></i><span>${message}</span>`;
+            container.appendChild(toast);
+
+            setTimeout(() => {
+                toast.classList.add('opacity-0', 'translate-x-4');
+                setTimeout(() => toast.remove(), 300);
+            }, 2600);
+        }
+
+        // Clipboard Copy Helper (iFrame-safe)
+        function copyToClipboard(text, successMsg) {
+            const tempInput = document.createElement('textarea');
+            tempInput.value = text;
+            tempInput.style.position = 'fixed';
+            tempInput.style.opacity = '0';
+            document.body.appendChild(tempInput);
+            tempInput.select();
+            try {
+                document.execCommand('copy');
+                showToast(successMsg || 'Copied to clipboard!');
+            } catch (err) {
+                showToast('Could not copy automatically.', 'error');
+            }
+            document.body.removeChild(tempInput);
+        }
+
+        // Mobile Menu Toggle
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        if (mobileMenuBtn && mobileMenu) {
+            mobileMenuBtn.addEventListener('click', () => mobileMenu.classList.toggle('hidden'));
+            mobileMenu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => mobileMenu.classList.add('hidden')));
+        }
+
+        // Stream Filter Tabs
+        const filterBtns = document.querySelectorAll('.filter-btn');
+        const streamCards = document.querySelectorAll('.stream-card');
+        filterBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                const filter = btn.getAttribute('data-filter');
+                filterBtns.forEach(b => {
+                    b.classList.remove('bg-crimson-600', 'text-white', 'shadow-neon-red');
+                    b.classList.add('bg-obsidian-900', 'text-gray-300', 'border', 'border-obsidian-700');
+                });
+                btn.classList.remove('bg-obsidian-900', 'text-gray-300', 'border', 'border-obsidian-700');
+                btn.classList.add('bg-crimson-600', 'text-white', 'shadow-neon-red');
+
+                streamCards.forEach(card => {
+                    const cat = card.getAttribute('data-category');
+                    card.classList.toggle('hidden', filter !== 'all' && cat !== filter);
+                });
+            });
+        });
+
+        // Escape HTML helper for safe rendering
+        function escapeHtml(str) {
+            return String(str || '')
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;')
+                .replace(/'/g, '&#039;');
+        }
+    </script>
+
+    <!-- Firebase Real-Time Module (Photos Gallery + Live Chat) -->
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+        import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+        import {
+            getFirestore, collection, addDoc, deleteDoc, updateDoc, doc, onSnapshot, increment
+        } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+        // Environment Config
+        const appId = typeof __app_id !== 'undefined' ? __app_id : 'darshil100-gaming-app';
+        const firebaseConfig = typeof __firebase_config !== 'undefined' ? JSON.parse(__firebase_config) : null;
+
+        let db = null;
+        let auth = null;
+        let currentUser = null;
+        let pendingDeletePhotoId = null;
+        let gamerIGN = 'Gamer_' + Math.floor(100 + Math.random() * 900);
+
+        // DOM Elements
+        const chatToggleBtn = document.getElementById('chat-toggle-btn');
+        const heroOpenChatBtn = document.getElementById('hero-open-chat-btn');
+        const chatDialog = document.getElementById('chat-dialog');
+        const closeChatBtn = document.getElementById('close-chat-btn');
+        const chatMessagesEl = document.getElementById('chat-messages');
+        const chatForm = document.getElementById('chat-form');
+        const chatInput = document.getElementById('chat-input');
+        const chatIgnDisplay = document.getElementById('chat-ign-display');
+        const changeIgnBtn = document.getElementById('change-ign-btn');
+        const ignEditorBar = document.getElementById('ign-editor-bar');
+        const ignInput = document.getElementById('ign-input');
+        const saveIgnBtn = document.getElementById('save-ign-btn');
+
+        const photoModal = document.getElementById('photo-modal');
+        const openPhotoModalBtn = document.getElementById('open-photo-modal-btn');
+        const closePhotoModalBtn = document.getElementById('close-photo-modal-btn');
+        const photoUploadForm = document.getElementById('photo-upload-form');
+        const photoSubmitBtn = document.getElementById('photo-submit-btn');
+        const photosGrid = document.getElementById('photos-grid');
+        const photosLoading = document.getElementById('photos-loading');
+        const photosEmpty = document.getElementById('photos-empty');
+
+        const deleteModal = document.getElementById('delete-modal');
+        const cancelDeleteBtn = document.getElementById('cancel-delete-btn');
+        const confirmDeleteBtn = document.getElementById('confirm-delete-btn');
+
+        // Initialize IGN Display
+        chatIgnDisplay.textContent = `Chatting as: ${gamerIGN}`;
+        ignInput.value = gamerIGN;
+
+        // Chat Dialog Open/Close
+        function openChat() {
+            chatDialog.classList.remove('hidden');
+            chatMessagesEl.scrollTop = chatMessagesEl.scrollHeight;
+            chatInput.focus();
+        }
+        chatToggleBtn.addEventListener('click', () => {
+            if (chatDialog.classList.contains('hidden')) openChat();
+            else chatDialog.classList.add('hidden');
+        });
+        heroOpenChatBtn.addEventListener('click', openChat);
+        closeChatBtn.addEventListener('click', () => chatDialog.classList.add('hidden'));
+
+        // Change IGN
+        changeIgnBtn.addEventListener('click', () => {
+            ignEditorBar.classList.toggle('hidden');
+            ignInput.focus();
+        });
+        saveIgnBtn.addEventListener('click', () => {
+            const val = ignInput.value.trim();
+            if (val) {
+                gamerIGN = val;
+                chatIgnDisplay.textContent = `Chatting as: ${gamerIGN}`;
+                ignEditorBar.classList.add('hidden');
+                showToast(`Gamer Name set to ${gamerIGN}`);
+            }
+        });
+
+        // Photo Modal Open/Close
+        openPhotoModalBtn.addEventListener('click', () => {
+            document.getElementById('photo-gamer-name').value = gamerIGN;
+            photoModal.classList.remove('hidden');
+        });
+        closePhotoModalBtn.addEventListener('click', () => photoModal.classList.add('hidden'));
+        cancelDeleteBtn.addEventListener('click', () => {
+            pendingDeletePhotoId = null;
+            deleteModal.classList.add('hidden');
+        });
+
+        // Compress Image File to Base64 via HTML5 Canvas
+        function compressImageFile(file) {
+            return new Promise((resolve, reject) => {
+                const reader = new FileReader();
+                reader.onload = (e) => {
+                    const img = new Image();
+                    img.onload = () => {
+                        const canvas = document.createElement('canvas');
+                        const maxW = 640;
+                        let w = img.width;
+                        let h = img.height;
+                        if (w > maxW) {
+                            h = Math.round((h * maxW) / w);
+                            w = maxW;
+                        }
+                        canvas.width = w;
+                        canvas.height = h;
+                        const ctx = canvas.getContext('2d');
+                        ctx.drawImage(img, 0, 0, w, h);
+                        resolve(canvas.toDataURL('image/jpeg', 0.72));
+                    };
+                    img.onerror = reject;
+                    img.src = e.target.result;
+                };
+                reader.onerror = reject;
+                reader.readAsDataURL(file);
+            });
+        }
+
+        // Format Timestamp
+        function formatTime(ts) {
+            if (!ts) return 'Just now';
+            const d = new Date(ts);
+            return d.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+        }
+
+        // Render Photos
+        function renderPhotos(docs) {
+            photosLoading.classList.add('hidden');
+            if (!docs.length) {
+                photosEmpty.classList.remove('hidden');
+                photosGrid.innerHTML = '';
+                return;
+            }
+            photosEmpty.classList.add('hidden');
+            docs.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+
+            photosGrid.innerHTML = docs.map(p => {
+                const r = p.reactions || {};
+                return `
+                <article class="bg-obsidian-950 border border-obsidian-800 hover:border-crimson-500/70 rounded-2xl overflow-hidden flex flex-col transition-all shadow-lg">
+                    <div class="relative aspect-video bg-obsidian-900 overflow-hidden">
+                        <img src="${escapeHtml(p.imageUrl)}" alt="${escapeHtml(p.caption)}"
+                             onerror="this.src='https://placehold.co/640x360/111115/ef4444?text=Image+Unavailable'"
+                             class="w-full h-full object-cover">
+                        <button data-delete-id="${p.id}"
+                                class="delete-photo-btn absolute top-3 right-3 bg-black/75 hover:bg-crimson-600 text-white w-9 h-9 rounded-xl flex items-center justify-center transition-colors"
+                                title="Delete Photo">
+                            <i class="fa-solid fa-trash-can text-xs"></i>
+                        </button>
+                    </div>
+                    <div class="p-4 flex-1 flex flex-col justify-between gap-3">
+                        <div>
+                            <div class="flex items-center justify-between text-xs text-gray-400 mb-1.5">
+                                <span class="font-bold text-crimson-400"><i class="fa-solid fa-user-ninja mr-1"></i>${escapeHtml(p.gamerName || 'Gamer')}</span>
+                                <span>${formatTime(p.createdAt)}</span>
+                            </div>
+                            <p class="text-sm text-gray-200 font-medium">${escapeHtml(p.caption)}</p>
+                        </div>
+                        <div class="flex flex-wrap items-center gap-2 pt-3 border-t border-obsidian-800">
+                            <button data-react-id="${p.id}" data-react-type="fire" class="react-btn inline-flex items-center gap-1.5 bg-obsidian-900 hover:bg-crimson-900/50 border border-obsidian-700 hover:border-crimson-500 px-2.5 py-1.5 rounded-lg text-xs font-bold text-gray-200 transition-all">
+                                🔥 <span>${r.fire || 0}</span>
+                            </button>
+                            <button data-react-id="${p.id}" data-react-type="heart" class="react-btn inline-flex items-center gap-1.5 bg-obsidian-900 hover:bg-crimson-900/50 border border-obsidian-700 hover:border-crimson-500 px-2.5 py-1.5 rounded-lg text-xs font-bold text-gray-200 transition-all">
+                                ❤️ <span>${r.heart || 0}</span>
+                            </button>
+                            <button data-react-id="${p.id}" data-react-type="target" class="react-btn inline-flex items-center gap-1.5 bg-obsidian-900 hover:bg-crimson-900/50 border border-obsidian-700 hover:border-crimson-500 px-2.5 py-1.5 rounded-lg text-xs font-bold text-gray-200 transition-all">
+                                🎯 <span>${r.target || 0}</span>
+                            </button>
+                            <button data-react-id="${p.id}" data-react-type="like" class="react-btn inline-flex items-center gap-1.5 bg-obsidian-900 hover:bg-crimson-900/50 border border-obsidian-700 hover:border-crimson-500 px-2.5 py-1.5 rounded-lg text-xs font-bold text-gray-200 transition-all">
+                                👍 <span>${r.like || 0}</span>
+                            </button>
+                        </div>
+                    </div>
+                </article>`;
+            }).join('');
+
+            // Attach Reaction & Delete listeners
+            photosGrid.querySelectorAll('.react-btn').forEach(btn => {
+                btn.addEventListener('click', async () => {
+                    if (!currentUser || !db) return;
+                    const id = btn.getAttribute('data-react-id');
+                    const type = btn.getAttribute('data-react-type');
+                    try {
+                        const ref = doc(db, 'artifacts', appId, 'public', 'data', 'community_photos', id);
+                        await updateDoc(ref, { [`reactions.${type}`]: increment(1) });
+                    } catch (err) {
+                        showToast('Reaction failed.', 'error');
+                    }
+                });
+            });
+
+            photosGrid.querySelectorAll('.delete-photo-btn').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    pendingDeletePhotoId = btn.getAttribute('data-delete-id');
+                    deleteModal.classList.remove('hidden');
+                });
+            });
+        }
+
+        // Render Live Chat Messages
+        function renderChat(messages) {
+            if (!messages.length) {
+                chatMessagesEl.innerHTML = `
+                    <div class="text-center text-xs text-gray-500 py-10">
+                        <i class="fa-solid fa-comments text-2xl text-crimson-500/60 mb-2 block"></i>
+                        No messages yet. Say Hi to the Darshil100 squad!
+                    </div>`;
+                return;
+            }
+            messages.sort((a, b) => (a.createdAt || 0) - (b.createdAt || 0));
+
+            chatMessagesEl.innerHTML = messages.map(m => {
+                const isMe = currentUser && m.uid === currentUser.uid;
+                return `
+                <div class="flex flex-col ${isMe ? 'items-end' : 'items-start'}">
+                    <div class="max-w-[85%] rounded-2xl px-3.5 py-2.5 text-sm ${isMe ? 'bg-crimson-600 text-white rounded-br-sm' : 'bg-obsidian-900 border border-obsidian-800 text-gray-200 rounded-bl-sm'}">
+                        <div class="flex items-center justify-between gap-3 mb-1">
+                            <span class="text-[11px] font-bold ${isMe ? 'text-red-100' : 'text-crimson-400'}">${escapeHtml(m.sender || 'Gamer')}</span>
+                            <span class="text-[10px] opacity-70">${formatTime(m.createdAt)}</span>
+                        </div>
+                        <p class="break-words leading-snug">${escapeHtml(m.text)}</p>
+                    </div>
+                </div>`;
+            }).join('');
+
+            chatMessagesEl.scrollTop = chatMessagesEl.scrollHeight;
+        }
+
+        // Initialize Firebase Auth & Real-Time Listeners
+        async function initFirebase() {
+            if (!firebaseConfig) {
+                photosLoading.classList.add('hidden');
+                photosEmpty.classList.remove('hidden');
+                chatMessagesEl.innerHTML = '<div class="text-center text-xs text-gray-400 py-8">Real-time sync unavailable in offline preview.</div>';
+                return;
+            }
+
+            try {
+                const app = initializeApp(firebaseConfig);
+                auth = getAuth(app);
+                db = getFirestore(app);
+
+                if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
+                    const cred = await signInWithCustomToken(auth, __initial_auth_token);
+                    currentUser = cred.user;
+                } else {
+                    const cred = await signInAnonymously(auth);
+                    currentUser = cred.user;
+                }
+
+                // Listen to Community Photos
+                const photosCol = collection(db, 'artifacts', appId, 'public', 'data', 'community_photos');
+                onSnapshot(photosCol, (snap) => {
+                    const items = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+                    renderPhotos(items);
+                }, (err) => {
+                    photosLoading.classList.add('hidden');
+                    showToast('Could not load photos.', 'error');
+                });
+
+                // Listen to Live Chat Messages
+                const chatCol = collection(db, 'artifacts', appId, 'public', 'data', 'live_chat_messages');
+                onSnapshot(chatCol, (snap) => {
+                    const msgs = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+                    renderChat(msgs);
+                }, (err) => {
+                    chatMessagesEl.innerHTML = '<div class="text-center text-xs text-red-400 py-8">Failed to connect to Live Chat.</div>';
+                });
+            } catch (err) {
+                photosLoading.classList.add('hidden');
+                showToast('Connection error. Please refresh.', 'error');
+            }
+        }
+
+        // Submit New Photo
+        photoUploadForm.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            if (!currentUser || !db) {
+                showToast('Connecting... please try again in a second.', 'error');
+                return;
+            }
+
+            const gamerName = document.getElementById('photo-gamer-name').value.trim();
+            const caption = document.getElementById('photo-caption').value.trim();
+            const fileInput = document.getElementById('photo-file-input');
+            const urlInput = document.getElementById('photo-url-input').value.trim();
+
+            if (!fileInput.files.length && !urlInput) {
+                showToast('Please upload an image file or paste an image URL.', 'error');
+                return;
+            }
+
+            photoSubmitBtn.disabled = true;
+            photoSubmitBtn.innerHTML = '<i class="fa-solid fa-circle-notch fa-spin mr-2"></i> Posting...';
+
+            try {
+                let finalImageUrl = urlInput;
+                if (fileInput.files.length > 0) {
+                    finalImageUrl = await compressImageFile(fileInput.files[0]);
+                }
+
+                const photosCol = collection(db, 'artifacts', appId, 'public', 'data', 'community_photos');
+                await addDoc(photosCol, {
+                    gamerName,
+                    caption,
+                    imageUrl: finalImageUrl,
+                    reactions: { fire: 0, heart: 0, target: 0, like: 0 },
+                    createdAt: Date.now(),
+                    uid: currentUser.uid
+                });
+
+                photoUploadForm.reset();
+                photoModal.classList.add('hidden');
+                showToast('Photo posted to the community gallery!');
+            } catch (err) {
+                showToast('Failed to post photo.', 'error');
+            } finally {
+                photoSubmitBtn.disabled = false;
+                photoSubmitBtn.innerHTML = '<i class="fa-solid fa-upload mr-2"></i> Publish Photo';
+            }
+        });
+
+        // Confirm Delete Photo
+        confirmDeleteBtn.addEventListener('click', async () => {
+            if (!pendingDeletePhotoId || !currentUser || !db) return;
+            try {
+                const ref = doc(db, 'artifacts', appId, 'public', 'data', 'community_photos', pendingDeletePhotoId);
+                await deleteDoc(ref);
+                showToast('Photo deleted.');
+            } catch (err) {
+                showToast('Failed to delete photo.', 'error');
+            } finally {
+                pendingDeletePhotoId = null;
+                deleteModal.classList.add('hidden');
+            }
+        });
+
+        // Send Live Chat Message
+        chatForm.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const text = chatInput.value.trim();
+            if (!text || !currentUser || !db) return;
+
+            chatInput.value = '';
+            try {
+                const chatCol = collection(db, 'artifacts', appId, 'public', 'data', 'live_chat_messages');
+                await addDoc(chatCol, {
+                    sender: gamerIGN,
+                    text,
+                    createdAt: Date.now(),
+                    uid: currentUser.uid
+                });
+            } catch (err) {
+                showToast('Message failed to send.', 'error');
+            }
+        });
+
+        // Start Firebase
+        initFirebase();
+    </script>
+</body>
+</html>
