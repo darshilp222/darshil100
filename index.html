@@ -443,7 +443,7 @@
     </section>
 
     <!-- ========================================================= -->
-    <!-- 5. COMMUNITY PHOTOS SECTION (FIREBASE FIRESTORE REAL-TIME) -->
+    <!-- 5. COMMUNITY PHOTOS SECTION (FIREBASE FIRESTORE: photos) -->
     <!-- ========================================================= -->
     <section id="photos" class="py-20 bg-obsidian-900 border-t border-obsidian-800">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -680,7 +680,7 @@
     </div>
 
     <!-- ========================================================= -->
-    <!-- UI UTILITIES & FIREBASE REAL-TIME LOGIC -->
+    <!-- UI UTILITIES -->
     <!-- ========================================================= -->
     <script>
         // Toast Notification Helper
@@ -701,8 +701,18 @@
             }, 2600);
         }
 
-        // Clipboard Copy Helper (iFrame-safe)
+        // Clipboard Copy Helper
         function copyToClipboard(text, successMsg) {
+            if (navigator.clipboard && window.isSecureContext) {
+                navigator.clipboard.writeText(text)
+                    .then(() => showToast(successMsg || 'Copied to clipboard!'))
+                    .catch(() => fallbackCopy(text, successMsg));
+            } else {
+                fallbackCopy(text, successMsg);
+            }
+        }
+
+        function fallbackCopy(text, successMsg) {
             const tempInput = document.createElement('textarea');
             tempInput.value = text;
             tempInput.style.position = 'fixed';
@@ -757,50 +767,93 @@
         }
     </script>
 
-    <!-- Firebase Real-Time Module (Photos Gallery + Live Chat) -->
+    <!-- ========================================================= -->
+    <!-- FIREBASE REAL-TIME MODULE (photos + live_chat) -->
+    <!-- ========================================================= -->
     <script type="module">
+        // Import Firebase SDKs (Browser ES Modules via Official CDN)
         import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
-        import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+        import { getAnalytics } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-analytics.js";
+        import { getAuth, signInAnonymously } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
         import {
-            getFirestore, collection, addDoc, deleteDoc, updateDoc, doc, onSnapshot, increment
+            getFirestore,
+            collection,
+            addDoc,
+            deleteDoc,
+            updateDoc,
+            doc,
+            onSnapshot,
+            increment
         } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
 
-        // Environment Config
-        const appId = typeof __app_id !== 'undefined' ? __app_id : 'darshil100-gaming-app';
-        const firebaseConfig = typeof __firebase_config !== 'undefined' ? JSON.parse(__firebase_config) : null;
+        // Your web app's Firebase configuration
+        const firebaseConfig = {
+            apiKey: "AIzaSyDPYfRQxc9Mr47EbywQtSnaoUS6Wo8dqL8",
+            authDomain: "darshil100.firebaseapp.com",
+            projectId: "darshil100",
+            storageBucket: "darshil100.firebasestorage.app",
+            messagingSenderId: "215553828326",
+            appId: "1:215553828326:web:5036edd21a310a5e052227",
+            measurementId: "G-GQ43QH53VC"
+        };
 
-        let db = null;
-        let auth = null;
-        let currentUser = null;
+        // Initialize Firebase
+        const app = initializeApp(firebaseConfig);
+        const db = getFirestore(app);
+        const auth = getAuth(app);
+
+        // Initialize Analytics safely (skips gracefully if blocked or on local file://)
+        let analytics = null;
+        try {
+            analytics = getAnalytics(app);
+        } catch (e) {
+            console.warn("Firebase Analytics skipped:", e.message);
+        }
+
+        // Firestore Collection References
+        const photosCol = collection(db, "photos");
+        const liveChatCol = collection(db, "live_chat");
+
+        // Persistent Local Guest UID & Gamer IGN
+        function getOrCreateLocalUid() {
+            let uid = localStorage.getItem("darshil100_uid");
+            if (!uid) {
+                uid = "guest_" + Math.random().toString(36).slice(2, 11) + "_" + Date.now().toString(36);
+                localStorage.setItem("darshil100_uid", uid);
+            }
+            return uid;
+        }
+
+        let currentUserId = getOrCreateLocalUid();
         let pendingDeletePhotoId = null;
-        let gamerIGN = 'Gamer_' + Math.floor(100 + Math.random() * 900);
+        let gamerIGN = localStorage.getItem("darshil100_ign") || ("Gamer_" + Math.floor(100 + Math.random() * 900));
 
         // DOM Elements
-        const chatToggleBtn = document.getElementById('chat-toggle-btn');
-        const heroOpenChatBtn = document.getElementById('hero-open-chat-btn');
-        const chatDialog = document.getElementById('chat-dialog');
-        const closeChatBtn = document.getElementById('close-chat-btn');
-        const chatMessagesEl = document.getElementById('chat-messages');
-        const chatForm = document.getElementById('chat-form');
-        const chatInput = document.getElementById('chat-input');
-        const chatIgnDisplay = document.getElementById('chat-ign-display');
-        const changeIgnBtn = document.getElementById('change-ign-btn');
-        const ignEditorBar = document.getElementById('ign-editor-bar');
-        const ignInput = document.getElementById('ign-input');
-        const saveIgnBtn = document.getElementById('save-ign-btn');
+        const chatToggleBtn = document.getElementById("chat-toggle-btn");
+        const heroOpenChatBtn = document.getElementById("hero-open-chat-btn");
+        const chatDialog = document.getElementById("chat-dialog");
+        const closeChatBtn = document.getElementById("close-chat-btn");
+        const chatMessagesEl = document.getElementById("chat-messages");
+        const chatForm = document.getElementById("chat-form");
+        const chatInput = document.getElementById("chat-input");
+        const chatIgnDisplay = document.getElementById("chat-ign-display");
+        const changeIgnBtn = document.getElementById("change-ign-btn");
+        const ignEditorBar = document.getElementById("ign-editor-bar");
+        const ignInput = document.getElementById("ign-input");
+        const saveIgnBtn = document.getElementById("save-ign-btn");
 
-        const photoModal = document.getElementById('photo-modal');
-        const openPhotoModalBtn = document.getElementById('open-photo-modal-btn');
-        const closePhotoModalBtn = document.getElementById('close-photo-modal-btn');
-        const photoUploadForm = document.getElementById('photo-upload-form');
-        const photoSubmitBtn = document.getElementById('photo-submit-btn');
-        const photosGrid = document.getElementById('photos-grid');
-        const photosLoading = document.getElementById('photos-loading');
-        const photosEmpty = document.getElementById('photos-empty');
+        const photoModal = document.getElementById("photo-modal");
+        const openPhotoModalBtn = document.getElementById("open-photo-modal-btn");
+        const closePhotoModalBtn = document.getElementById("close-photo-modal-btn");
+        const photoUploadForm = document.getElementById("photo-upload-form");
+        const photoSubmitBtn = document.getElementById("photo-submit-btn");
+        const photosGrid = document.getElementById("photos-grid");
+        const photosLoading = document.getElementById("photos-loading");
+        const photosEmpty = document.getElementById("photos-empty");
 
-        const deleteModal = document.getElementById('delete-modal');
-        const cancelDeleteBtn = document.getElementById('cancel-delete-btn');
-        const confirmDeleteBtn = document.getElementById('confirm-delete-btn');
+        const deleteModal = document.getElementById("delete-modal");
+        const cancelDeleteBtn = document.getElementById("cancel-delete-btn");
+        const confirmDeleteBtn = document.getElementById("confirm-delete-btn");
 
         // Initialize IGN Display
         chatIgnDisplay.textContent = `Chatting as: ${gamerIGN}`;
@@ -808,52 +861,53 @@
 
         // Chat Dialog Open/Close
         function openChat() {
-            chatDialog.classList.remove('hidden');
+            chatDialog.classList.remove("hidden");
             chatMessagesEl.scrollTop = chatMessagesEl.scrollHeight;
             chatInput.focus();
         }
-        chatToggleBtn.addEventListener('click', () => {
-            if (chatDialog.classList.contains('hidden')) openChat();
-            else chatDialog.classList.add('hidden');
+        chatToggleBtn.addEventListener("click", () => {
+            if (chatDialog.classList.contains("hidden")) openChat();
+            else chatDialog.classList.add("hidden");
         });
-        heroOpenChatBtn.addEventListener('click', openChat);
-        closeChatBtn.addEventListener('click', () => chatDialog.classList.add('hidden'));
+        heroOpenChatBtn.addEventListener("click", openChat);
+        closeChatBtn.addEventListener("click", () => chatDialog.classList.add("hidden"));
 
-        // Change IGN
-        changeIgnBtn.addEventListener('click', () => {
-            ignEditorBar.classList.toggle('hidden');
+        // Change & Save IGN
+        changeIgnBtn.addEventListener("click", () => {
+            ignEditorBar.classList.toggle("hidden");
             ignInput.focus();
         });
-        saveIgnBtn.addEventListener('click', () => {
+        saveIgnBtn.addEventListener("click", () => {
             const val = ignInput.value.trim();
             if (val) {
                 gamerIGN = val;
+                localStorage.setItem("darshil100_ign", gamerIGN);
                 chatIgnDisplay.textContent = `Chatting as: ${gamerIGN}`;
-                ignEditorBar.classList.add('hidden');
+                ignEditorBar.classList.add("hidden");
                 showToast(`Gamer Name set to ${gamerIGN}`);
             }
         });
 
         // Photo Modal Open/Close
-        openPhotoModalBtn.addEventListener('click', () => {
-            document.getElementById('photo-gamer-name').value = gamerIGN;
-            photoModal.classList.remove('hidden');
+        openPhotoModalBtn.addEventListener("click", () => {
+            document.getElementById("photo-gamer-name").value = gamerIGN;
+            photoModal.classList.remove("hidden");
         });
-        closePhotoModalBtn.addEventListener('click', () => photoModal.classList.add('hidden'));
-        cancelDeleteBtn.addEventListener('click', () => {
+        closePhotoModalBtn.addEventListener("click", () => photoModal.classList.add("hidden"));
+        cancelDeleteBtn.addEventListener("click", () => {
             pendingDeletePhotoId = null;
-            deleteModal.classList.add('hidden');
+            deleteModal.classList.add("hidden");
         });
 
-        // Compress Image File to Base64 via HTML5 Canvas
+        // Compress Image File to Base64 via HTML5 Canvas (stays well under Firestore 1MB doc limit)
         function compressImageFile(file) {
             return new Promise((resolve, reject) => {
                 const reader = new FileReader();
                 reader.onload = (e) => {
                     const img = new Image();
                     img.onload = () => {
-                        const canvas = document.createElement('canvas');
-                        const maxW = 640;
+                        const canvas = document.createElement("canvas");
+                        const maxW = 720;
                         let w = img.width;
                         let h = img.height;
                         if (w > maxW) {
@@ -862,9 +916,9 @@
                         }
                         canvas.width = w;
                         canvas.height = h;
-                        const ctx = canvas.getContext('2d');
+                        const ctx = canvas.getContext("2d");
                         ctx.drawImage(img, 0, 0, w, h);
-                        resolve(canvas.toDataURL('image/jpeg', 0.72));
+                        resolve(canvas.toDataURL("image/jpeg", 0.72));
                     };
                     img.onerror = reject;
                     img.src = e.target.result;
@@ -874,23 +928,32 @@
             });
         }
 
-        // Format Timestamp
-        function formatTime(ts) {
-            if (!ts) return 'Just now';
-            const d = new Date(ts);
-            return d.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+        // Safely Convert Number or Firestore Timestamp to Milliseconds
+        function getTimeMs(ts) {
+            if (!ts) return 0;
+            if (typeof ts === "number") return ts;
+            if (typeof ts.toMillis === "function") return ts.toMillis();
+            return Number(ts) || 0;
         }
 
-        // Render Photos
+        // Format Timestamp
+        function formatTime(ts) {
+            const ms = getTimeMs(ts);
+            if (!ms) return "Just now";
+            const d = new Date(ms);
+            return d.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
+        }
+
+        // Render Photos from `photos` Collection
         function renderPhotos(docs) {
-            photosLoading.classList.add('hidden');
+            photosLoading.classList.add("hidden");
             if (!docs.length) {
-                photosEmpty.classList.remove('hidden');
-                photosGrid.innerHTML = '';
+                photosEmpty.classList.remove("hidden");
+                photosGrid.innerHTML = "";
                 return;
             }
-            photosEmpty.classList.add('hidden');
-            docs.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+            photosEmpty.classList.add("hidden");
+            docs.sort((a, b) => getTimeMs(b.createdAt) - getTimeMs(a.createdAt));
 
             photosGrid.innerHTML = docs.map(p => {
                 const r = p.reactions || {};
@@ -909,7 +972,7 @@
                     <div class="p-4 flex-1 flex flex-col justify-between gap-3">
                         <div>
                             <div class="flex items-center justify-between text-xs text-gray-400 mb-1.5">
-                                <span class="font-bold text-crimson-400"><i class="fa-solid fa-user-ninja mr-1"></i>${escapeHtml(p.gamerName || 'Gamer')}</span>
+                                <span class="font-bold text-crimson-400"><i class="fa-solid fa-user-ninja mr-1"></i>${escapeHtml(p.gamerName || "Gamer")}</span>
                                 <span>${formatTime(p.createdAt)}</span>
                             </div>
                             <p class="text-sm text-gray-200 font-medium">${escapeHtml(p.caption)}</p>
@@ -930,32 +993,33 @@
                         </div>
                     </div>
                 </article>`;
-            }).join('');
+            }).join("");
 
-            // Attach Reaction & Delete listeners
-            photosGrid.querySelectorAll('.react-btn').forEach(btn => {
-                btn.addEventListener('click', async () => {
-                    if (!currentUser || !db) return;
-                    const id = btn.getAttribute('data-react-id');
-                    const type = btn.getAttribute('data-react-type');
+            // Attach Reaction Listeners (`photos` collection)
+            photosGrid.querySelectorAll(".react-btn").forEach(btn => {
+                btn.addEventListener("click", async () => {
+                    const id = btn.getAttribute("data-react-id");
+                    const type = btn.getAttribute("data-react-type");
                     try {
-                        const ref = doc(db, 'artifacts', appId, 'public', 'data', 'community_photos', id);
-                        await updateDoc(ref, { [`reactions.${type}`]: increment(1) });
+                        const photoRef = doc(db, "photos", id);
+                        await updateDoc(photoRef, { [`reactions.${type}`]: increment(1) });
                     } catch (err) {
-                        showToast('Reaction failed.', 'error');
+                        console.error("Reaction error:", err);
+                        showToast("Reaction failed. Check Firestore rules.", "error");
                     }
                 });
             });
 
-            photosGrid.querySelectorAll('.delete-photo-btn').forEach(btn => {
-                btn.addEventListener('click', () => {
-                    pendingDeletePhotoId = btn.getAttribute('data-delete-id');
-                    deleteModal.classList.remove('hidden');
+            // Attach Delete Listeners
+            photosGrid.querySelectorAll(".delete-photo-btn").forEach(btn => {
+                btn.addEventListener("click", () => {
+                    pendingDeletePhotoId = btn.getAttribute("data-delete-id");
+                    deleteModal.classList.remove("hidden");
                 });
             });
         }
 
-        // Render Live Chat Messages
+        // Render Live Chat Messages from `live_chat` Collection
         function renderChat(messages) {
             if (!messages.length) {
                 chatMessagesEl.innerHTML = `
@@ -965,87 +1029,78 @@
                     </div>`;
                 return;
             }
-            messages.sort((a, b) => (a.createdAt || 0) - (b.createdAt || 0));
+            messages.sort((a, b) => getTimeMs(a.createdAt) - getTimeMs(b.createdAt));
 
             chatMessagesEl.innerHTML = messages.map(m => {
-                const isMe = currentUser && m.uid === currentUser.uid;
+                const isMe = m.uid && m.uid === currentUserId;
                 return `
-                <div class="flex flex-col ${isMe ? 'items-end' : 'items-start'}">
-                    <div class="max-w-[85%] rounded-2xl px-3.5 py-2.5 text-sm ${isMe ? 'bg-crimson-600 text-white rounded-br-sm' : 'bg-obsidian-900 border border-obsidian-800 text-gray-200 rounded-bl-sm'}">
+                <div class="flex flex-col ${isMe ? "items-end" : "items-start"}">
+                    <div class="max-w-[85%] rounded-2xl px-3.5 py-2.5 text-sm ${isMe ? "bg-crimson-600 text-white rounded-br-sm" : "bg-obsidian-900 border border-obsidian-800 text-gray-200 rounded-bl-sm"}">
                         <div class="flex items-center justify-between gap-3 mb-1">
-                            <span class="text-[11px] font-bold ${isMe ? 'text-red-100' : 'text-crimson-400'}">${escapeHtml(m.sender || 'Gamer')}</span>
+                            <span class="text-[11px] font-bold ${isMe ? "text-red-100" : "text-crimson-400"}">${escapeHtml(m.sender || "Gamer")}</span>
                             <span class="text-[10px] opacity-70">${formatTime(m.createdAt)}</span>
                         </div>
                         <p class="break-words leading-snug">${escapeHtml(m.text)}</p>
                     </div>
                 </div>`;
-            }).join('');
+            }).join("");
 
             chatMessagesEl.scrollTop = chatMessagesEl.scrollHeight;
         }
 
-        // Initialize Firebase Auth & Real-Time Listeners
-        async function initFirebase() {
-            if (!firebaseConfig) {
-                photosLoading.classList.add('hidden');
-                photosEmpty.classList.remove('hidden');
-                chatMessagesEl.innerHTML = '<div class="text-center text-xs text-gray-400 py-8">Real-time sync unavailable in offline preview.</div>';
-                return;
-            }
-
+        // Start Real-Time Listeners for `photos` and `live_chat`
+        async function initFirebaseRealtime() {
+            // Try Anonymous Auth (optional; falls back cleanly to local guest UID if disabled)
             try {
-                const app = initializeApp(firebaseConfig);
-                auth = getAuth(app);
-                db = getFirestore(app);
-
-                if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
-                    const cred = await signInWithCustomToken(auth, __initial_auth_token);
-                    currentUser = cred.user;
-                } else {
-                    const cred = await signInAnonymously(auth);
-                    currentUser = cred.user;
+                const cred = await signInAnonymously(auth);
+                if (cred?.user?.uid) {
+                    currentUserId = cred.user.uid;
                 }
-
-                // Listen to Community Photos
-                const photosCol = collection(db, 'artifacts', appId, 'public', 'data', 'community_photos');
-                onSnapshot(photosCol, (snap) => {
-                    const items = snap.docs.map(d => ({ id: d.id, ...d.data() }));
-                    renderPhotos(items);
-                }, (err) => {
-                    photosLoading.classList.add('hidden');
-                    showToast('Could not load photos.', 'error');
-                });
-
-                // Listen to Live Chat Messages
-                const chatCol = collection(db, 'artifacts', appId, 'public', 'data', 'live_chat_messages');
-                onSnapshot(chatCol, (snap) => {
-                    const msgs = snap.docs.map(d => ({ id: d.id, ...d.data() }));
-                    renderChat(msgs);
-                }, (err) => {
-                    chatMessagesEl.innerHTML = '<div class="text-center text-xs text-red-400 py-8">Failed to connect to Live Chat.</div>';
-                });
-            } catch (err) {
-                photosLoading.classList.add('hidden');
-                showToast('Connection error. Please refresh.', 'error');
+            } catch (authErr) {
+                console.warn("Anonymous auth unavailable, using local guest UID:", authErr.code || authErr.message);
             }
+
+            // 1. Real-Time Listener for Community Photos (`photos`)
+            onSnapshot(photosCol, (snap) => {
+                const items = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+                renderPhotos(items);
+            }, (err) => {
+                console.error("Photos listener error:", err);
+                photosLoading.classList.add("hidden");
+                photosEmpty.classList.remove("hidden");
+                showToast("Photos load nahi hui. Firestore rules check karein.", "error");
+            });
+
+            // 2. Real-Time Listener for Live Chat (`live_chat`)
+            onSnapshot(liveChatCol, (snap) => {
+                const msgs = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+                renderChat(msgs);
+            }, (err) => {
+                console.error("Live Chat listener error:", err);
+                chatMessagesEl.innerHTML = '<div class="text-center text-xs text-red-400 py-8">Live Chat connect nahi hua. Firestore rules check karein.</div>';
+            });
         }
 
-        // Submit New Photo
-        photoUploadForm.addEventListener('submit', async (e) => {
+        // Upload / Publish New Photo to `photos` Collection
+        photoUploadForm.addEventListener("submit", async (e) => {
             e.preventDefault();
-            if (!currentUser || !db) {
-                showToast('Connecting... please try again in a second.', 'error');
+
+            const gamerName = document.getElementById("photo-gamer-name").value.trim();
+            const caption = document.getElementById("photo-caption").value.trim();
+            const fileInput = document.getElementById("photo-file-input");
+            const urlInput = document.getElementById("photo-url-input").value.trim();
+
+            if (!fileInput.files.length && !urlInput) {
+                showToast("Please upload an image file or paste an image URL.", "error");
                 return;
             }
 
-            const gamerName = document.getElementById('photo-gamer-name').value.trim();
-            const caption = document.getElementById('photo-caption').value.trim();
-            const fileInput = document.getElementById('photo-file-input');
-            const urlInput = document.getElementById('photo-url-input').value.trim();
-
-            if (!fileInput.files.length && !urlInput) {
-                showToast('Please upload an image file or paste an image URL.', 'error');
-                return;
+            // Save Gamer IGN for convenience
+            if (gamerName) {
+                gamerIGN = gamerName;
+                localStorage.setItem("darshil100_ign", gamerIGN);
+                chatIgnDisplay.textContent = `Chatting as: ${gamerIGN}`;
+                ignInput.value = gamerIGN;
             }
 
             photoSubmitBtn.disabled = true;
@@ -1057,64 +1112,65 @@
                     finalImageUrl = await compressImageFile(fileInput.files[0]);
                 }
 
-                const photosCol = collection(db, 'artifacts', appId, 'public', 'data', 'community_photos');
                 await addDoc(photosCol, {
                     gamerName,
                     caption,
                     imageUrl: finalImageUrl,
                     reactions: { fire: 0, heart: 0, target: 0, like: 0 },
                     createdAt: Date.now(),
-                    uid: currentUser.uid
+                    uid: currentUserId
                 });
 
                 photoUploadForm.reset();
-                photoModal.classList.add('hidden');
-                showToast('Photo posted to the community gallery!');
+                photoModal.classList.add("hidden");
+                showToast("Photo posted to the community gallery!");
             } catch (err) {
-                showToast('Failed to post photo.', 'error');
+                console.error("Photo upload error:", err);
+                showToast("Failed to post photo. Check Firestore rules or image size.", "error");
             } finally {
                 photoSubmitBtn.disabled = false;
                 photoSubmitBtn.innerHTML = '<i class="fa-solid fa-upload mr-2"></i> Publish Photo';
             }
         });
 
-        // Confirm Delete Photo
-        confirmDeleteBtn.addEventListener('click', async () => {
-            if (!pendingDeletePhotoId || !currentUser || !db) return;
+        // Confirm Delete Photo from `photos` Collection
+        confirmDeleteBtn.addEventListener("click", async () => {
+            if (!pendingDeletePhotoId) return;
             try {
-                const ref = doc(db, 'artifacts', appId, 'public', 'data', 'community_photos', pendingDeletePhotoId);
-                await deleteDoc(ref);
-                showToast('Photo deleted.');
+                const photoRef = doc(db, "photos", pendingDeletePhotoId);
+                await deleteDoc(photoRef);
+                showToast("Photo deleted.");
             } catch (err) {
-                showToast('Failed to delete photo.', 'error');
+                console.error("Delete photo error:", err);
+                showToast("Failed to delete photo.", "error");
             } finally {
                 pendingDeletePhotoId = null;
-                deleteModal.classList.add('hidden');
+                deleteModal.classList.add("hidden");
             }
         });
 
-        // Send Live Chat Message
-        chatForm.addEventListener('submit', async (e) => {
+        // Send Live Chat Message to `live_chat` Collection
+        chatForm.addEventListener("submit", async (e) => {
             e.preventDefault();
             const text = chatInput.value.trim();
-            if (!text || !currentUser || !db) return;
+            if (!text) return;
 
-            chatInput.value = '';
+            chatInput.value = "";
             try {
-                const chatCol = collection(db, 'artifacts', appId, 'public', 'data', 'live_chat_messages');
-                await addDoc(chatCol, {
+                await addDoc(liveChatCol, {
                     sender: gamerIGN,
                     text,
                     createdAt: Date.now(),
-                    uid: currentUser.uid
+                    uid: currentUserId
                 });
             } catch (err) {
-                showToast('Message failed to send.', 'error');
+                console.error("Chat send error:", err);
+                showToast("Message send nahi hua. Firestore rules check karein.", "error");
             }
         });
 
-        // Start Firebase
-        initFirebase();
+        // Start Firebase Real-Time Sync
+        initFirebaseRealtime();
     </script>
 </body>
 </html>
